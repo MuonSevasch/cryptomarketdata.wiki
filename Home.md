@@ -14,13 +14,31 @@ l.load_period(exchange='binance',market='spot',md_type='book_ticks',symbols='BTC
 
 The data will be saved to `data` folder in the current working directory in `.parquet` format.
 
-# Available types
+# Currently available data types 
 
-`book_ticks` - top-of-the-book updates (usually provided by exchanges in realtime)
-`deltas` - updates of individual orderbook levels (usually provided by exchanges with 100ms sampling)
-`snapshots` - full orderbook snapshots which are taken infrequently 
+* `book_ticks` - top-of-the-book updates (usually provided by exchanges in realtime)
+* `deltas` - updates of individual orderbook levels (usually provided by exchanges with 100ms sampling)
+* `snapshots` - full orderbook snapshots which are taken infrequently 
 
 To reconstruct an orderbook at a particular moment, you should start by taking the most recent snapshot and then apply subsequent orderbook changes from `deltas`.
+
+# Available markets
+
+| **exchange** | **market** |               |
+|--------------|------------|---------------|
+| binance      | spot       |               |
+| binance      | usd        | *USDT futures |
+| binance      | coin       | *USD futures  |
+
+Currently, only binance spot and futures are available, but we are planning to add options and other exchanges in the nearest future.
+
+# Data format
+
+We provide data in Apache Parquet format, highly efficient tabular binary format with compression. To work with it, we recommend to use Pandas (for Python) or Apache Arrow (for C++) 
+
+# Contacts
+
+This is a new project in an active development stage and would be happy to both hear any feedback or help with any problems. To reach us, please submit an issue here or send an email to hi@cryptomd.net
 
 
 
